@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صدقة جارية | ربيع عبدالرحمن عبدالمجيد & أيمن مصطفى بكر</title>
+  <meta name="theme-color" content="#0b3b34" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="صدقة جارية" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#062621',
+            emeraldCard: '#0b3b34',
+            emeraldLight: '#125249',
+            goldPrimary: '#e6c675',
+            goldSoft: '#f3e1b0',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #0f4c43 0%, #062621 55%, #041916 100%);
+      color: #f8f5ec;
+      overflow-x: hidden;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #e6c675 0%, #c9a145 100%);
+      color: #062621;
+      transition: all 0.2s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    .glass-card {
+      background: rgba(11, 59, 52, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(230, 198, 117, 0.28);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .creator-flash {
+      text-align: center;
+      margin-top: 28px;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+      border-top: 1px solid rgba(230, 198, 117, 0.35);
+      animation: flashWhiteGold 1.4s infinite alternate ease-in-out;
+    }
+
+    @keyframes flashWhiteGold {
+      0% {
+        color: #ffffff;
+        opacity: 0.75;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 255, 255, 0.55);
+        transform: scale(0.98);
+      }
+      100% {
+        color: #ffd700;
+        opacity: 1;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.95), 0 0 24px rgba(230, 198, 117, 0.85);
+        transform: scale(1.03);
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .glass-card {
+        background: #ffffff !important;
+        border: 1px solid #0b3b34 !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-8">
+
+  <!-- إشعار (Toast) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-emeraldDeep text-goldSoft px-5 py-3 rounded-2xl shadow-2xl border border-goldPrimary/60 text-sm font-bold text-center max-w-xs w-full no-print"></div>
+
+  <!-- نافذة تعليمات التثبيت للآيفون -->
+  <div id="iosModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="glass-card rounded-3xl p-6 max-w-sm w-full text-center border border-goldPrimary/50">
+      <h3 class="text-goldPrimary text-lg font-extrabold mb-3">تثبيت التطبيق على آيفون</h3>
+      <p class="text-sm text-gray-200 leading-relaxed mb-4">
+        1. اضغط على زر <strong>المشاركة (Share)</strong> أسفل المتصفح.<br />
+        2. اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.<br />
+        3. اضغط <strong>إضافة (Add)</strong> في الأعلى.
+      </p>
+      <button onclick="document.getElementById('iosModal').classList.add('hidden')" class="gold-btn px-6 py-2 rounded-full font-bold text-sm">حسناً</button>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-40 bg-emeraldDeep/95 backdrop-blur-md border-b border-goldPrimary/25 px-4 py-3 no-print">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+      <button id="installBtn" class="gold-btn text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full flex items-center gap-1.5 whitespace-nowrap">
+        <span>📲</span>
+        <span>تثبيت كتطبيق</span>
+      </button>
+
+      <div class="flex items-center gap-1.5 bg-white/10 border border-goldPrimary/35 text-goldSoft text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full">
+        <span>صدقة جارية مستمرة</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- العنوان والآية -->
+    <section class="text-center space-y-2">
+      <p class="text-goldPrimary font-bold text-sm sm:text-base tracking-wide">صدقة جارية على روحي</p>
+      <h1 class="font-amiri text-3xl sm:text-4xl text-goldSoft font-bold">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</h1>
+      <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto">
+        اللهم اجعل ثواب كل حرف ودعاء وتسبيح في هذه الصفحة نوراً وضياءً في قبورهم
+      </p>
+    </section>
+
+    <!-- بطاقتا المرحومين -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- المرحوم ربيع -->
+      <article class="glass-card rounded-3xl p-5 text-center flex flex-col items-center">
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-tr from-goldPrimary via-goldSoft to-amber-600 shadow-xl mb-4">
+          <img
+            src="photo1.webp"
+            alt="المرحوم ربيع عبدالرحمن عبدالمجيد"
+            class="w-full h-full object-cover rounded-full bg-emeraldDeep"
+            onerror="this.src='photo1.jpg'"
+          />
+        </div>
+        <h2 class="text-xl font-extrabold text-goldSoft">المرحوم ربيع عبدالرحمن عبدالمجيد</h2>
+        <p class="text-xs sm:text-sm text-goldPrimary font-semibold mt-1">توفي في: 07/10/1998</p>
+        <p class="text-xs sm:text-sm text-gray-200 mt-3 leading-relaxed">
+          اللهم اغفر له وارحمه وعافه واعفُ عنه وأكرم نزله ووسع مدخله واجعل قبره روضة من رياض الجنة.
+        </p>
+      </article>
+
+      <!-- المرحوم أيمن -->
+      <article class="glass-card rounded-3xl p-5 text-center flex flex-col items-center">
+        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-tr from-goldPrimary via-goldSoft to-amber-600 shadow-xl mb-4">
+          <img
+            src="photo2.jpg"
+            alt="المرحوم أيمن مصطفى بكر"
+            class="w-full h-full object-cover rounded-full bg-emeraldDeep"
+          />
+        </div>
+        <h2 class="text-xl font-extrabold text-goldSoft">المرحوم أيمن مصطفى بكر</h2>
+        <p class="text-xs sm:text-sm text-goldPrimary font-semibold mt-1">توفي في: 22/03/2019</p>
+        <p class="text-xs sm:text-sm text-gray-200 mt-3 leading-relaxed">
+          اللهم اجعل قبره روضة من رياض الجنة وأسكنه الفردوس الأعلى واغسله بالماء والثلج والبرد.
+        </p>
+      </article>
+    </section>
+
+    <!-- السبحة الإلكترونية -->
+    <section class="glass-card rounded-3xl p-5 no-print">
+      <h3 class="text-lg font-extrabold text-goldPrimary mb-4 text-center">📿 السبحة الإلكترونية</h3>
+      <div class="flex flex-col items-center gap-4">
+        <select id="zikrSelect" class="w-full max-w-sm bg-emeraldDeep text-goldSoft border border-goldPrimary/40 rounded-xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:border-goldPrimary">
+          <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
+          <option value="سبحان الله العظيم">سبحان الله العظيم</option>
+          <option value="الحمد لله">الحمد لله</option>
+          <option value="لا إله إلا الله">لا إله إلا الله</option>
+          <option value="الله أكبر">الله أكبر</option>
+          <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+          <option value="اللهم صل وسلم على نبينا محمد">اللهم صل وسلم على نبينا محمد</option>
+        </select>
+
+        <div id="tasbeehCount" class="text-5xl font-extrabold text-goldSoft bg-emeraldDeep/80 border-2 border-goldPrimary/50 rounded-3xl px-10 py-4 min-w-[160px] text-center shadow-inner">
+          0
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="countBtn" class="gold-btn px-8 py-3 rounded-2xl font-extrabold text-base shadow-lg">
+            + تسبيح
+          </button>
+          <button id="resetBtn" class="bg-white/10 hover:bg-white/20 text-goldSoft border border-goldPrimary/30 px-5 py-3 rounded-2xl font-bold text-sm transition">
+            إعادة ضبط
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- الأذكار والأدعية -->
+    <section class="glass-card rounded-3xl p-5">
+      <h3 class="text-lg font-extrabold text-goldPrimary mb-4 text-center">🤲 أدعية للمتوفين</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="bg-emeraldDeep/70 border border-goldPrimary/25 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <p class="text-sm leading-relaxed text-gray-100">
+            اللهم اغفر لربيع عبدالرحمن وأيمن مصطفى، وارحمهما وعافهما واعفُ عنهما، وأكرم نزلهما ووسع مدخلهما.
+          </p>
+          <div class="flex gap-2 no-print">
+            <button onclick="copyText(this)" class="gold-btn text-xs font-bold px-3.5 py-1.5 rounded-lg">نسخ</button>
+            <button onclick="shareText(this)" class="bg-white/10 hover:bg-white/20 text-goldSoft text-xs font-bold px-3.5 py-1.5 rounded-lg border border-goldPrimary/30">مشاركة</button>
+          </div>
+        </div>
+
+        <div class="bg-emeraldDeep/70 border border-goldPrimary/25 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <p class="text-sm leading-relaxed text-gray-100">
+            اللهم أنر قبورهما وآنِس وحشتهما، واجعلهما في عليين مع النبيين والصديقين والشهداء والصالحين.
+          </p>
+          <div class="flex gap-2 no-print">
+            <button onclick="copyText(this)" class="gold-btn text-xs font-bold px-3.5 py-1.5 rounded-lg">نسخ</button>
+            <button onclick="shareText(this)" class="bg-white/10 hover:bg-white/20 text-goldSoft text-xs font-bold px-3.5 py-1.5 rounded-lg border border-goldPrimary/30">مشاركة</button>
+          </div>
+        </div>
+
+        <div class="bg-emeraldDeep/70 border border-goldPrimary/25 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <p class="text-sm leading-relaxed text-gray-100">
+            اللهم إن كانا محسنين فزد في حسناتهما، وإن كانا مسيئين فتجاوز عن سيئاتهما، واجمعنا بهما في الفردوس الأعلى.
+          </p>
+          <div class="flex gap-2 no-print">
+            <button onclick="copyText(this)" class="gold-btn text-xs font-bold px-3.5 py-1.5 rounded-lg">نسخ</button>
+            <button onclick="shareText(this)" class="bg-white/10 hover:bg-white/20 text-goldSoft text-xs font-bold px-3.5 py-1.5 rounded-lg border border-goldPrimary/30">مشاركة</button>
+          </div>
+        </div>
+
+        <div class="bg-emeraldDeep/70 border border-goldPrimary/25 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <p class="text-sm leading-relaxed text-gray-100">
+            اللهم ارحم أمواتنا وأموات المسلمين أجمعين، واجعل القرآن الكريم شفيعاً لهم يوم القيامة.
+          </p>
+          <div class="flex gap-2 no-print">
+            <button onclick="copyText(this)" class="gold-btn text-xs font-bold px-3.5 py-1.5 rounded-lg">نسخ</button>
+            <button onclick="shareText(this)" class="bg-white/10 hover:bg-white/20 text-goldSoft text-xs font-bold px-3.5 py-1.5 rounded-lg border border-goldPrimary/30">مشاركة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- سور القرآن الكريم -->
+    <section class="glass-card rounded-3xl p-5 no-print">
+      <h3 class="text-lg font-extrabold text-goldPrimary mb-4 text-center">📖 سور القرآن الكريم (قراءة مباشرة)</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <a href="https://quran.com/1" target="_blank" rel="noopener" class="bg-emeraldDeep/80 hover:bg-emeraldLight border border-goldPrimary/30 rounded-2xl p-3 text-center font-bold text-sm text-goldSoft transition">سورة الفاتحة</a>
+        <a href="https://quran.com/36" target="_blank" rel="noopener" class="bg-emeraldDeep/80 hover:bg-emeraldLight border border-goldPrimary/30 rounded-2xl p-3 text-center font-bold text-sm text-goldSoft transition">سورة يس</a>
+        <a href="https://quran.com/67" target="_blank" rel="noopener" class="bg-emeraldDeep/80 hover:bg-emeraldLight border border-goldPrimary/30 rounded-2xl p-3 text-center font-bold text-sm text-goldSoft transition">سورة الملك</a>
+        <a href="https://quran.com/18" target="_blank" rel="noopener" class="bg-emeraldDeep/80 hover:bg-emeraldLight border border-goldPrimary/30 rounded-2xl p-3 text-center font-bold text-sm text-goldSoft transition">سورة الكهف</a>
+        <a href="https://quran.com/112" target="_blank" rel="noopener" class="bg-emeraldDeep/80 hover:bg-emeraldLight border border-goldPrimary/30 rounded-2xl p-3 text-center font-bold text-sm text-goldSoft transition">الإخلاص والمعوذتان</a>
+      </div>
+    </section>
+
+    <!-- إذاعة القرآن الكريم من القاهرة -->
+    <section class="glass-card rounded-3xl p-5 text-center no-print">
+      <h3 class="text-lg font-extrabold text-goldPrimary mb-3">📻 إذاعة القرآن الكريم من القاهرة</h3>
+      <audio controls preload="none" class="w-full max-w-md mx-auto rounded-full">
+        <source src="https://stream.radiojar.com/8s5u5tpdtwzuv" type="audio/mpeg" />
+        المتصفح لا يدعم تشغيل الصوت.
+      </audio>
+    </section>
+
+    <!-- كارت QR Code -->
+    <section class="glass-card rounded-3xl p-6 text-center">
+      <h3 class="text-lg font-extrabold text-goldPrimary mb-2">QR Code لمشاركة الصفحة</h3>
+      <p class="text-xs sm:text-sm text-gray-300 mb-4">امسح الكود بكاميرا الهاتف لفتح ومشاركة الصدقة الجارية</p>
+      <div class="bg-white p-3 rounded-2xl inline-block shadow-xl mb-4">
+        <div id="qrcode"></div>
+      </div>
+      <div class="no-print">
+        <button id="printQrBtn" class="gold-btn px-6 py-2.5 rounded-full font-bold text-sm">
+          🖨️ طباعة الكارت
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- توقيع الفلاش الأبيض والذهبي -->
+  <footer class="creator-flash">
+    تم إنشاؤه بواسطة / نورالدين عبده
+  </footer>
+
+  <script>
+    // دالة إظهار الإشعارات
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // نسخ الدعاء
+    function copyText(btn) {
+      const text = btn.closest('div').previousElementSibling.textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('تم نسخ الدعاء بنجاح');
+      }).catch(() => showToast('تعذر النسخ، حاول يدوياً'));
+    }
+
+    // مشاركة الدعاء
+    function shareText(btn) {
+      const text = btn.closest('div').previousElementSibling.textContent.trim();
+      if (navigator.share) {
+        navigator.share({ title: 'صدقة جارية', text });
+      } else {
+        copyText(btn);
+      }
+    }
+
+    // السبحة الإلكترونية مع حفظ العداد
+    let count = parseInt(localStorage.getItem('sadaqah_count') || '0', 10);
+    const countDisplay = document.getElementById('tasbeehCount');
+    if (countDisplay) countDisplay.textContent = count;
+
+    document.getElementById('countBtn')?.addEventListener('click', () => {
+      count++;
+      if (countDisplay) countDisplay.textContent = count;
+      localStorage.setItem('sadaqah_count', count);
+      if (navigator.vibrate) navigator.vibrate(25);
+    });
+
+    document.getElementById('resetBtn')?.addEventListener('click', () => {
+      count = 0;
+      if (countDisplay) countDisplay.textContent = count;
+      localStorage.setItem('sadaqah_count', count);
+      showToast('تم تصفير العداد');
+    });
+
+    // توليد QR Code للرابط الحالي
+    const qrContainer = document.getElementById('qrcode');
+    if (qrContainer) {
+      const pageUrl = window.location.href;
+      try {
+        new QRCode(qrContainer, {
+          text: pageUrl,
+          width: 170,
+          height: 170,
+          colorDark: '#0b3b34',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H,
+        });
+      } catch (e) {
+        qrContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&color=0b3b34&data=${encodeURIComponent(pageUrl)}" alt="QR Code" />`;
+      }
+    }
+
+    // زر الطباعة
+    document.getElementById('printQrBtn')?.addEventListener('click', () => window.print());
+
+    // دعم PWA وتثبيت التطبيق
+    const manifest = {
+      name: 'صدقة جارية | ربيع وأيمن',
+      short_name: 'صدقة جارية',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#062621',
+      theme_color: '#0b3b34',
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    document.getElementById('installBtn')?.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') showToast('تم تثبيت التطبيق بنجاح');
+        deferredPrompt = null;
+      } else {
+        document.getElementById('iosModal')?.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
